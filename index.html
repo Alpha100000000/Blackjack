@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- START GAME OVERLAY -->
+  <div id="startOverlay" class="overlay">
+    <div class="overlay-card">
+      <h2>🎰 Welcome to Blackjack</h2>
+      <p>Enter your player name, then press <b>Start Game</b>.</p>
+
+      <input
+        id="playerNameInput"
+        type="text"
+        placeholder="Your name (e.g., Alec)"
+        maxlength="16"
+      />
+
+      <div class="overlay-gap"></div>
+
+      <button id="startGameBtn" class="primary big">Start Game</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="topbar">
+      <h1>🃏 Blackjack (Casino Demo)</h1>
+
+      <div class="bank">
+        <div class="pill">Bank: <span id="bankEl">$100</span></div>
+        <div class="pill">Current Bet: <span id="betEl">$0</span></div>
+
+        <div class="bet">
+          <label for="betInput">Bet</label>
+          <!-- $10 minimum bet -->
+          <input id="betInput" type="number" min="10" step="10" value="10"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHIP BAR -->
+    <div class="chipbar">
+      <div class="chip-row">
+        <button class="chip" data-chip="5">$5</button>
+        <button class="chip" data-chip="10">$10</button>
+        <button class="chip" data-chip="25">$25</button>
+        <button class="chip" data-chip="50">$50</button>
+        <button class="chip" data-chip="100">$100</button>
+      </div>
+
+      <div class="chip-actions">
+        <button id="clearBetBtn" class="outline small">Clear Bet</button>
+        <button id="allInBtn" class="primary small">All In</button>
+      </div>
+
+      <p class="chip-hint">Tip: click chips to adjust your bet before starting the round.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Dealer -->
+      <div class="panel">
+        <h2>DEALER</h2>
+        <p class="sub" id="dealerSub">Dealer shows one card until you Stand.</p>
+
+        <div class="cards" id="dealerCards"></div>
+        <div class="total">Total: <span id="dealerTotal">?</span></div>
+      </div>
+
+      <!-- Player -->
+      <div class="panel">
+        <h2>PLAYER: <span id="playerNameLabel">—</span></h2>
+        <p class="sub" id="playerSub">Start a round to receive cards.</p>
+
+        <div class="cards" id="playerCards"></div>
+        <div class="total">Total: <span id="playerTotal">0</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="primary">Start Round</button>
+      <button id="hitBtn" class="outline" disabled>Hit</button>
+      <button id="standBtn" class="outline" disabled>Stand</button>
+      <button id="newRoundBtn" class="outline" disabled>New Round</button>
+      <button id="resetBtn" class="danger">Reset Bank</button>
+    </div>
+
+    <div class="status neutral" id="statusEl"></div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
